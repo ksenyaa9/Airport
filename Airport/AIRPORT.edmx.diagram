@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3805c6289a39491e97c75419d464d56d" Name="Diagram1">
+        <EntityTypeShape EntityType="AIRPORTModel.Airplane" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AIRPORTModel.Airport_workers" Width="1.5" PointX="0.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AIRPORTModel.Brigade_airplane" Width="1.5" PointX="3" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="AIRPORTModel.SalesLedger" Width="1.5" PointX="7.5" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="AIRPORTModel.Table_Departure" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="AIRPORTModel.AirportWorkersSmall" Width="1.5" PointX="2.75" PointY="5.75" IsExpanded="true" />
+        <AssociationConnector Association="AIRPORTModel.FK_Brigade_airplane_Airplane" ManuallyRouted="false" />
+        <AssociationConnector Association="AIRPORTModel.FK_Table_Departure_Airplane" ManuallyRouted="false" />
+        <AssociationConnector Association="AIRPORTModel.FK_Table_Departure_Brigade_airplane" ManuallyRouted="false" />
+        <AssociationConnector Association="AIRPORTModel.FK_SalesLedger_Table_Departure" ManuallyRouted="false" />
+        <AssociationConnector Association="AIRPORTModel.Workers_Brigade" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

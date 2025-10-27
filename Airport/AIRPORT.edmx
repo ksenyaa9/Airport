@@ -1,0 +1,501 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище AIRPORTModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Airplane">
+          <Key>
+            <PropertyRef Name="ID_airplane" />
+          </Key>
+          <Property Name="ID_airplane" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Year_Of_airplane_production" Type="date" Nullable="false" />
+          <Property Name="Number_of_seats" Type="int" Nullable="false" />
+          <Property Name="load_capacity" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Airplane_name" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Airport_workers">
+          <Key>
+            <PropertyRef Name="ID_rabotnica" />
+          </Key>
+          <Property Name="ID_rabotnica" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Lastname" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Firstname" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Patronymic" Type="varchar" MaxLength="100" />
+          <Property Name="Birthday" Type="date" Nullable="false" />
+          <Property Name="Admission_date" Type="date" Nullable="false" />
+          <Property Name="Experience" Type="int" StoreGeneratedPattern="Computed" />
+          <Property Name="Post" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "AIRPORT.dbo.AirportWorkersSmall" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="AirportWorkersSmall">
+          <Key>
+            <PropertyRef Name="ID_rabotnica" />
+            <PropertyRef Name="Lastname" />
+            <PropertyRef Name="Firstname" />
+            <PropertyRef Name="Birthday" />
+            <PropertyRef Name="Post" />
+          </Key>
+          <Property Name="ID_rabotnica" Type="int" Nullable="false" />
+          <Property Name="Lastname" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Firstname" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Patronymic" Type="varchar" MaxLength="100" />
+          <Property Name="Birthday" Type="date" Nullable="false" />
+          <Property Name="Post" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Brigade_airplane">
+          <Key>
+            <PropertyRef Name="ID_brigade" />
+          </Key>
+          <Property Name="ID_brigade" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Brigade_name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="id_airplane" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SalesLedger">
+          <Key>
+            <PropertyRef Name="ID_record" />
+          </Key>
+          <Property Name="ID_record" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SaleDateTime" Type="datetime" Nullable="false" />
+          <Property Name="Passenger_LastName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Passenger_FirstName" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Passenger_Patronymic" Type="varchar" MaxLength="100" />
+          <Property Name="PassportNumber" Type="varchar" MaxLength="11" Nullable="false" />
+          <Property Name="Id_flight" Type="int" Nullable="false" />
+          <Property Name="TicketCount" Type="int" Nullable="false" />
+          <Property Name="HasDiscount" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="LuggageWeight" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="photo_client" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="Table_Departure">
+          <Key>
+            <PropertyRef Name="ID_flight" />
+          </Key>
+          <Property Name="ID_flight" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Id_airplane" Type="int" Nullable="false" />
+          <Property Name="Id_brigade" Type="int" Nullable="false" />
+          <Property Name="Date_departure" Type="date" Nullable="false" />
+          <Property Name="Time_departure" Type="time" Precision="4" Nullable="false" />
+          <Property Name="Departure_plase" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Pribytiye_plase" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Ticket_cost" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Photo_city" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "AIRPORT.dbo.Workers_Brigade" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Workers_Brigade">
+          <Key>
+            <PropertyRef Name="id_rabotnica" />
+            <PropertyRef Name="id_brigade" />
+          </Key>
+          <Property Name="id_rabotnica" Type="int" Nullable="false" />
+          <Property Name="id_brigade" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Brigade_airplane_Airplane">
+          <End Role="Airplane" Type="Self.Airplane" Multiplicity="1" />
+          <End Role="Brigade_airplane" Type="Self.Brigade_airplane" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Airplane">
+              <PropertyRef Name="ID_airplane" />
+            </Principal>
+            <Dependent Role="Brigade_airplane">
+              <PropertyRef Name="id_airplane" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesLedger_Table_Departure">
+          <End Role="Table_Departure" Type="Self.Table_Departure" Multiplicity="1" />
+          <End Role="SalesLedger" Type="Self.SalesLedger" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Table_Departure">
+              <PropertyRef Name="ID_flight" />
+            </Principal>
+            <Dependent Role="SalesLedger">
+              <PropertyRef Name="Id_flight" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_Departure_Airplane">
+          <End Role="Airplane" Type="Self.Airplane" Multiplicity="1" />
+          <End Role="Table_Departure" Type="Self.Table_Departure" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Airplane">
+              <PropertyRef Name="ID_airplane" />
+            </Principal>
+            <Dependent Role="Table_Departure">
+              <PropertyRef Name="Id_airplane" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_Departure_Brigade_airplane">
+          <End Role="Brigade_airplane" Type="Self.Brigade_airplane" Multiplicity="1" />
+          <End Role="Table_Departure" Type="Self.Table_Departure" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brigade_airplane">
+              <PropertyRef Name="ID_brigade" />
+            </Principal>
+            <Dependent Role="Table_Departure">
+              <PropertyRef Name="Id_brigade" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Workers_Brigade_Airport_workers">
+          <End Role="Airport_workers" Type="Self.Airport_workers" Multiplicity="1" />
+          <End Role="Workers_Brigade" Type="Self.Workers_Brigade" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Airport_workers">
+              <PropertyRef Name="ID_rabotnica" />
+            </Principal>
+            <Dependent Role="Workers_Brigade">
+              <PropertyRef Name="id_rabotnica" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Workers-Brigade_Brigade_airplane">
+          <End Role="Brigade_airplane" Type="Self.Brigade_airplane" Multiplicity="1" />
+          <End Role="Workers_Brigade" Type="Self.Workers_Brigade" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brigade_airplane">
+              <PropertyRef Name="ID_brigade" />
+            </Principal>
+            <Dependent Role="Workers_Brigade">
+              <PropertyRef Name="id_brigade" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище AIRPORTModelContainer">
+          <EntitySet Name="Airplane" EntityType="Self.Airplane" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Airport_workers" EntityType="Self.Airport_workers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Brigade_airplane" EntityType="Self.Brigade_airplane" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SalesLedger" EntityType="Self.SalesLedger" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Table_Departure" EntityType="Self.Table_Departure" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AirportWorkersSmall" EntityType="Self.AirportWorkersSmall" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [AirportWorkersSmall].[ID_rabotnica] AS [ID_rabotnica], 
+    [AirportWorkersSmall].[Lastname] AS [Lastname], 
+    [AirportWorkersSmall].[Firstname] AS [Firstname], 
+    [AirportWorkersSmall].[Patronymic] AS [Patronymic], 
+    [AirportWorkersSmall].[Birthday] AS [Birthday], 
+    [AirportWorkersSmall].[Post] AS [Post]
+    FROM [dbo].[AirportWorkersSmall] AS [AirportWorkersSmall]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Workers_Brigade" EntityType="Self.Workers_Brigade" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Workers_Brigade].[id_rabotnica] AS [id_rabotnica], 
+    [Workers_Brigade].[id_brigade] AS [id_brigade]
+    FROM [dbo].[Workers_Brigade] AS [Workers_Brigade]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_Brigade_airplane_Airplane" Association="Self.FK_Brigade_airplane_Airplane">
+            <End Role="Airplane" EntitySet="Airplane" />
+            <End Role="Brigade_airplane" EntitySet="Brigade_airplane" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesLedger_Table_Departure" Association="Self.FK_SalesLedger_Table_Departure">
+            <End Role="Table_Departure" EntitySet="Table_Departure" />
+            <End Role="SalesLedger" EntitySet="SalesLedger" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_Departure_Airplane" Association="Self.FK_Table_Departure_Airplane">
+            <End Role="Airplane" EntitySet="Airplane" />
+            <End Role="Table_Departure" EntitySet="Table_Departure" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_Departure_Brigade_airplane" Association="Self.FK_Table_Departure_Brigade_airplane">
+            <End Role="Brigade_airplane" EntitySet="Brigade_airplane" />
+            <End Role="Table_Departure" EntitySet="Table_Departure" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Workers_Brigade_Airport_workers" Association="Self.FK_Workers_Brigade_Airport_workers">
+            <End Role="Airport_workers" EntitySet="Airport_workers" />
+            <End Role="Workers_Brigade" EntitySet="Workers_Brigade" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Workers-Brigade_Brigade_airplane" Association="Self.FK_Workers-Brigade_Brigade_airplane">
+            <End Role="Brigade_airplane" EntitySet="Brigade_airplane" />
+            <End Role="Workers_Brigade" EntitySet="Workers_Brigade" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AIRPORTModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Airplane">
+          <Key>
+            <PropertyRef Name="ID_airplane" />
+          </Key>
+          <Property Name="ID_airplane" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Year_Of_airplane_production" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Number_of_seats" Type="Int32" Nullable="false" />
+          <Property Name="load_capacity" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Airplane_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Brigade_airplane" Relationship="Self.FK_Brigade_airplane_Airplane" FromRole="Airplane" ToRole="Brigade_airplane" />
+          <NavigationProperty Name="Table_Departure" Relationship="Self.FK_Table_Departure_Airplane" FromRole="Airplane" ToRole="Table_Departure" />
+        </EntityType>
+        <EntityType Name="Airport_workers">
+          <Key>
+            <PropertyRef Name="ID_rabotnica" />
+          </Key>
+          <Property Name="ID_rabotnica" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Lastname" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Firstname" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Patronymic" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Birthday" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Admission_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Experience" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="Post" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Brigade_airplane" Relationship="Self.Workers_Brigade" FromRole="Airport_workers" ToRole="Brigade_airplane" />
+        </EntityType>
+        <EntityType Name="Brigade_airplane">
+          <Key>
+            <PropertyRef Name="ID_brigade" />
+          </Key>
+          <Property Name="ID_brigade" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Brigade_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="id_airplane" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Airplane" Relationship="Self.FK_Brigade_airplane_Airplane" FromRole="Brigade_airplane" ToRole="Airplane" />
+          <NavigationProperty Name="Table_Departure" Relationship="Self.FK_Table_Departure_Brigade_airplane" FromRole="Brigade_airplane" ToRole="Table_Departure" />
+          <NavigationProperty Name="Airport_workers" Relationship="Self.Workers_Brigade" FromRole="Brigade_airplane" ToRole="Airport_workers" />
+        </EntityType>
+        <EntityType Name="SalesLedger">
+          <Key>
+            <PropertyRef Name="ID_record" />
+          </Key>
+          <Property Name="ID_record" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SaleDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Passenger_LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Passenger_FirstName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Passenger_Patronymic" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PassportNumber" Type="String" MaxLength="11" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Id_flight" Type="Int32" Nullable="false" />
+          <Property Name="TicketCount" Type="Int32" Nullable="false" />
+          <Property Name="HasDiscount" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LuggageWeight" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="photo_client" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Table_Departure" Relationship="Self.FK_SalesLedger_Table_Departure" FromRole="SalesLedger" ToRole="Table_Departure" />
+        </EntityType>
+        <EntityType Name="Table_Departure">
+          <Key>
+            <PropertyRef Name="ID_flight" />
+          </Key>
+          <Property Name="ID_flight" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Id_airplane" Type="Int32" Nullable="false" />
+          <Property Name="Id_brigade" Type="Int32" Nullable="false" />
+          <Property Name="Date_departure" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Time_departure" Type="Time" Nullable="false" Precision="4" />
+          <Property Name="Departure_plase" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Pribytiye_plase" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Ticket_cost" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Photo_city" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Airplane" Relationship="Self.FK_Table_Departure_Airplane" FromRole="Table_Departure" ToRole="Airplane" />
+          <NavigationProperty Name="Brigade_airplane" Relationship="Self.FK_Table_Departure_Brigade_airplane" FromRole="Table_Departure" ToRole="Brigade_airplane" />
+          <NavigationProperty Name="SalesLedger" Relationship="Self.FK_SalesLedger_Table_Departure" FromRole="Table_Departure" ToRole="SalesLedger" />
+        </EntityType>
+        <EntityType Name="AirportWorkersSmall">
+          <Key>
+            <PropertyRef Name="ID_rabotnica" />
+            <PropertyRef Name="Lastname" />
+            <PropertyRef Name="Firstname" />
+            <PropertyRef Name="Birthday" />
+            <PropertyRef Name="Post" />
+          </Key>
+          <Property Name="ID_rabotnica" Type="Int32" Nullable="false" />
+          <Property Name="Lastname" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Firstname" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Patronymic" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Birthday" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Post" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Brigade_airplane_Airplane">
+          <End Role="Airplane" Type="Self.Airplane" Multiplicity="1" />
+          <End Role="Brigade_airplane" Type="Self.Brigade_airplane" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Airplane">
+              <PropertyRef Name="ID_airplane" />
+            </Principal>
+            <Dependent Role="Brigade_airplane">
+              <PropertyRef Name="id_airplane" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_Departure_Airplane">
+          <End Role="Airplane" Type="Self.Airplane" Multiplicity="1" />
+          <End Role="Table_Departure" Type="Self.Table_Departure" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Airplane">
+              <PropertyRef Name="ID_airplane" />
+            </Principal>
+            <Dependent Role="Table_Departure">
+              <PropertyRef Name="Id_airplane" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Table_Departure_Brigade_airplane">
+          <End Role="Brigade_airplane" Type="Self.Brigade_airplane" Multiplicity="1" />
+          <End Role="Table_Departure" Type="Self.Table_Departure" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brigade_airplane">
+              <PropertyRef Name="ID_brigade" />
+            </Principal>
+            <Dependent Role="Table_Departure">
+              <PropertyRef Name="Id_brigade" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesLedger_Table_Departure">
+          <End Role="Table_Departure" Type="Self.Table_Departure" Multiplicity="1" />
+          <End Role="SalesLedger" Type="Self.SalesLedger" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Table_Departure">
+              <PropertyRef Name="ID_flight" />
+            </Principal>
+            <Dependent Role="SalesLedger">
+              <PropertyRef Name="Id_flight" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Workers_Brigade">
+          <End Role="Airport_workers" Type="Self.Airport_workers" Multiplicity="*" />
+          <End Role="Brigade_airplane" Type="Self.Brigade_airplane" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="AIRPORTEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Airplane" EntityType="Self.Airplane" />
+          <EntitySet Name="Airport_workers" EntityType="Self.Airport_workers" />
+          <EntitySet Name="Brigade_airplane" EntityType="Self.Brigade_airplane" />
+          <EntitySet Name="SalesLedger" EntityType="Self.SalesLedger" />
+          <EntitySet Name="Table_Departure" EntityType="Self.Table_Departure" />
+          <EntitySet Name="AirportWorkersSmall" EntityType="Self.AirportWorkersSmall" />
+          <AssociationSet Name="FK_Brigade_airplane_Airplane" Association="Self.FK_Brigade_airplane_Airplane">
+            <End Role="Airplane" EntitySet="Airplane" />
+            <End Role="Brigade_airplane" EntitySet="Brigade_airplane" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_Departure_Airplane" Association="Self.FK_Table_Departure_Airplane">
+            <End Role="Airplane" EntitySet="Airplane" />
+            <End Role="Table_Departure" EntitySet="Table_Departure" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Table_Departure_Brigade_airplane" Association="Self.FK_Table_Departure_Brigade_airplane">
+            <End Role="Brigade_airplane" EntitySet="Brigade_airplane" />
+            <End Role="Table_Departure" EntitySet="Table_Departure" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesLedger_Table_Departure" Association="Self.FK_SalesLedger_Table_Departure">
+            <End Role="Table_Departure" EntitySet="Table_Departure" />
+            <End Role="SalesLedger" EntitySet="SalesLedger" />
+          </AssociationSet>
+          <AssociationSet Name="Workers_Brigade" Association="Self.Workers_Brigade">
+            <End Role="Airport_workers" EntitySet="Airport_workers" />
+            <End Role="Brigade_airplane" EntitySet="Brigade_airplane" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище AIRPORTModelContainer" CdmEntityContainer="AIRPORTEntities">
+          <EntitySetMapping Name="Airplane">
+            <EntityTypeMapping TypeName="AIRPORTModel.Airplane">
+              <MappingFragment StoreEntitySet="Airplane">
+                <ScalarProperty Name="ID_airplane" ColumnName="ID_airplane" />
+                <ScalarProperty Name="Year_Of_airplane_production" ColumnName="Year_Of_airplane_production" />
+                <ScalarProperty Name="Number_of_seats" ColumnName="Number_of_seats" />
+                <ScalarProperty Name="load_capacity" ColumnName="load_capacity" />
+                <ScalarProperty Name="Airplane_name" ColumnName="Airplane_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Airport_workers">
+            <EntityTypeMapping TypeName="AIRPORTModel.Airport_workers">
+              <MappingFragment StoreEntitySet="Airport_workers">
+                <ScalarProperty Name="ID_rabotnica" ColumnName="ID_rabotnica" />
+                <ScalarProperty Name="Lastname" ColumnName="Lastname" />
+                <ScalarProperty Name="Firstname" ColumnName="Firstname" />
+                <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+                <ScalarProperty Name="Birthday" ColumnName="Birthday" />
+                <ScalarProperty Name="Admission_date" ColumnName="Admission_date" />
+                <ScalarProperty Name="Experience" ColumnName="Experience" />
+                <ScalarProperty Name="Post" ColumnName="Post" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Brigade_airplane">
+            <EntityTypeMapping TypeName="AIRPORTModel.Brigade_airplane">
+              <MappingFragment StoreEntitySet="Brigade_airplane">
+                <ScalarProperty Name="ID_brigade" ColumnName="ID_brigade" />
+                <ScalarProperty Name="Brigade_name" ColumnName="Brigade_name" />
+                <ScalarProperty Name="id_airplane" ColumnName="id_airplane" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SalesLedger">
+            <EntityTypeMapping TypeName="AIRPORTModel.SalesLedger">
+              <MappingFragment StoreEntitySet="SalesLedger">
+                <ScalarProperty Name="ID_record" ColumnName="ID_record" />
+                <ScalarProperty Name="SaleDateTime" ColumnName="SaleDateTime" />
+                <ScalarProperty Name="Passenger_LastName" ColumnName="Passenger_LastName" />
+                <ScalarProperty Name="Passenger_FirstName" ColumnName="Passenger_FirstName" />
+                <ScalarProperty Name="Passenger_Patronymic" ColumnName="Passenger_Patronymic" />
+                <ScalarProperty Name="PassportNumber" ColumnName="PassportNumber" />
+                <ScalarProperty Name="Id_flight" ColumnName="Id_flight" />
+                <ScalarProperty Name="TicketCount" ColumnName="TicketCount" />
+                <ScalarProperty Name="HasDiscount" ColumnName="HasDiscount" />
+                <ScalarProperty Name="LuggageWeight" ColumnName="LuggageWeight" />
+                <ScalarProperty Name="photo_client" ColumnName="photo_client" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Table_Departure">
+            <EntityTypeMapping TypeName="AIRPORTModel.Table_Departure">
+              <MappingFragment StoreEntitySet="Table_Departure">
+                <ScalarProperty Name="ID_flight" ColumnName="ID_flight" />
+                <ScalarProperty Name="Id_airplane" ColumnName="Id_airplane" />
+                <ScalarProperty Name="Id_brigade" ColumnName="Id_brigade" />
+                <ScalarProperty Name="Date_departure" ColumnName="Date_departure" />
+                <ScalarProperty Name="Time_departure" ColumnName="Time_departure" />
+                <ScalarProperty Name="Departure_plase" ColumnName="Departure_plase" />
+                <ScalarProperty Name="Pribytiye_plase" ColumnName="Pribytiye_plase" />
+                <ScalarProperty Name="Ticket_cost" ColumnName="Ticket_cost" />
+                <ScalarProperty Name="Photo_city" ColumnName="Photo_city" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AirportWorkersSmall">
+            <EntityTypeMapping TypeName="AIRPORTModel.AirportWorkersSmall">
+              <MappingFragment StoreEntitySet="AirportWorkersSmall">
+                <ScalarProperty Name="ID_rabotnica" ColumnName="ID_rabotnica" />
+                <ScalarProperty Name="Lastname" ColumnName="Lastname" />
+                <ScalarProperty Name="Firstname" ColumnName="Firstname" />
+                <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+                <ScalarProperty Name="Birthday" ColumnName="Birthday" />
+                <ScalarProperty Name="Post" ColumnName="Post" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="Workers_Brigade" TypeName="AIRPORTModel.Workers_Brigade" StoreEntitySet="Workers_Brigade">
+            <EndProperty Name="Airport_workers">
+              <ScalarProperty Name="ID_rabotnica" ColumnName="id_rabotnica" />
+            </EndProperty>
+            <EndProperty Name="Brigade_airplane">
+              <ScalarProperty Name="ID_brigade" ColumnName="id_brigade" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
